@@ -17,23 +17,6 @@ def create(app, env_name):
         environments = [root_env_name]
 
     incompatible = {}
-    for env_name in environments:
-        environment = app.get_environment(env_name)
-
-        try:
-            environment.check_compatibility()
-        except Exception as e:
-            if root_env_name in project_config.matrices:
-                incompatible[env_name] = str(e)
-                continue
-            else:
-                app.abort(f'Environment `{env_name}` is incompatible: {e}')
-
-        if environment.exists():
-            app.display_warning(f'Environment `{env_name}` already exists')
-            continue
-
-        app.prepare_environment(environment)
 
     if incompatible:
         num_incompatible = len(incompatible)
