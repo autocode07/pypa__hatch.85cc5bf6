@@ -344,27 +344,6 @@ class EnvironmentInterface(ABC):
         """
         === ":octicons-file-code-16: pyproject.toml"
 
-            ```toml
-            [tool.hatch.envs.<ENV_NAME>]
-            skip-install = ...
-            ```
-
-        === ":octicons-file-code-16: hatch.toml"
-
-            ```toml
-            [envs.<ENV_NAME>]
-            skip-install = ...
-            ```
-        """
-        if self._skip_install is None:
-            skip_install = self.config.get('skip-install', False)
-            if not isinstance(skip_install, bool):
-                raise TypeError(f'Field `tool.hatch.envs.{self.name}.skip-install` must be a boolean')
-
-            self._skip_install = skip_install
-
-        return self._skip_install
-
     @property
     def dev_mode(self) -> bool:
         """
